@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "seven_elements",
+  "version": "1.0.0",
+  "name": "Seven Elements",
+  "description": "7つの元素を切り替えて戦うオリジナルmod",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.elements.ElementsMod"],
+    "client": ["com.example.elements.ElementsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
