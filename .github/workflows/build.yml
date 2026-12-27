@@ -5,13 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: arrange files
-        run: |
-          mkdir -p src/main/java/com/example/elements
-          mkdir -p src/main/resources/assets/seven_elements/lang
-          cp *.java src/main/java/com/example/elements/
-          cp fabric.mod.json src/main/resources/
-          cp ja_jp.json src/main/resources/assets/seven_elements/lang/
+      - run: unzip -o seven-elements-v2.zip -d v2
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,7 +14,8 @@ jobs:
         with:
           gradle-version: '9.5.1'
       - run: gradle build
+        working-directory: v2
       - uses: actions/upload-artifact@v4
         with:
           name: seven-elements-jar
-          path: build/libs/*.jar
+          path: v2/build/libs/*.jar
